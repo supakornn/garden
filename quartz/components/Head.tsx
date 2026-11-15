@@ -1,3 +1,5 @@
+// @ts-expect-error inline scripts are bundled as strings
+import darkmodeScript from "./scripts/darkmode.inline"
 import { i18n } from "../i18n"
 import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
@@ -102,5 +104,7 @@ export default (() => {
     )
   }
 
+  // Sync the theme even when the layout has no Darkmode toggle.
+  Head.beforeDOMLoaded = darkmodeScript
   return Head
 }) satisfies QuartzComponentConstructor
