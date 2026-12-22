@@ -1,7 +1,8 @@
 ---
 created: 2026-12-22
-title: Seed
+title: Catppuccin for Codex
 tags:
+  - seed
 ---
 Four Codex desktop themes using the [official Catppuccin palette](https://catppuccin.com/palette/). Each uses its flavor’s Base background, Text foreground, Mauve accent, and Green and Red diff colors.
 ### Import a theme
