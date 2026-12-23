@@ -113,8 +113,8 @@ body[data-slug="index"] .page > #quartz-body {
 
 body:is(
     [data-slug="index"],
-    [data-slug="posts/index"],
-    [data-slug="notes/index"],
+    [data-slug^="posts/"],
+    [data-slug^="notes/"],
     [data-slug="books/index"]
   )
   .page
