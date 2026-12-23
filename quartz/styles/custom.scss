@@ -100,7 +100,7 @@ body {
   }
 }
 
-body:is([data-slug="index"], [data-slug$="/index"], [data-slug^="notes/"])
+body:is([data-slug="index"], [data-slug$="/index"], [data-slug^="notes/"], [data-slug^="posts/"])
   .page
   > #quartz-body
   .center {
@@ -115,7 +115,7 @@ body[data-slug="index"] .page > #quartz-body {
   }
 }
 
-body[data-slug^="notes/"]:not([data-slug$="/index"]) .center > article {
+body:is([data-slug^="notes/"], [data-slug^="posts/"]):not([data-slug$="/index"]) .center > article {
   max-width: none;
 }
 
