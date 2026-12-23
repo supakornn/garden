@@ -84,7 +84,7 @@ export async function fetchTtf(
   try {
     await fs.access(cachePath)
     return fs.readFile(cachePath)
-  } catch (error) {
+  } catch {
     // ignore errors and fetch font
   }
 

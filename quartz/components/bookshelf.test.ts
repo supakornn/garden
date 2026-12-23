@@ -104,7 +104,7 @@ test("renders covers, a non-clickable fallback, and only valid notes links", () 
   assert.match(html, /href="\.\.\/notes\/Clean-Architecture"/)
   assert.match(html, /Cover not added/)
   assert.equal((html.match(/class="internal book-notes"/g) ?? []).length, 1)
-  assert.doesNotMatch(html, /href="[^\"]*books\/No-cover/)
+  assert.doesNotMatch(html, /href="[^"]*books\/No-cover/)
 })
 
 test("infers read from a year or finished date and reading when no year is given", () => {
@@ -224,18 +224,16 @@ test("ignores remote, missing, and malformed images when finding a pasted cover"
   book.htmlAst = {
     type: "root",
     children: [
-      ...[
-        "https://example.com/remote.png",
-        "../attachments/Missing.png",
-        "../attachments/%.png",
-        "../attachments/Actual.png",
-      ].map((src) => ({
-        type: "element" as const,
-        tagName: "img",
-        properties: { src },
-        children: [],
-      })),
-    ],
+      "https://example.com/remote.png",
+      "../attachments/Missing.png",
+      "../attachments/%.png",
+      "../attachments/Actual.png",
+    ].map((src) => ({
+      type: "element" as const,
+      tagName: "img",
+      properties: { src },
+      children: [],
+    })),
   }
   const assets = ["attachments/Actual.png"] as FullSlug[]
   assert.equal(collectBooks([book], assets)[0].cover, assets[0])

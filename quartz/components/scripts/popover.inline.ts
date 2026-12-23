@@ -5,16 +5,16 @@ import { fetchCanonical } from "./util"
 const p = new DOMParser()
 let activeAnchor: HTMLAnchorElement | null = null
 
-async function mouseEnterHandler(
-  this: HTMLAnchorElement,
-  { clientX, clientY }: { clientX: number; clientY: number },
-) {
-  const link = (activeAnchor = this)
+async function mouseEnterHandler({ currentTarget, clientX, clientY }: MouseEvent) {
+  if (!(currentTarget instanceof HTMLAnchorElement)) return
+
+  const link = currentTarget
+  activeAnchor = link
   if (link.dataset.noPopover === "true") {
     return
   }
 
-  async function setPosition(popoverElement: HTMLElement) {
+  const setPosition = async (popoverElement: HTMLElement) => {
     const { x, y } = await computePosition(link, popoverElement, {
       strategy: "fixed",
       middleware: [inline({ x: clientX, y: clientY }), shift(), flip()],
@@ -47,8 +47,8 @@ async function mouseEnterHandler(
   const prevPopoverElement = document.getElementById(popoverId)
 
   // dont refetch if there's already a popover
-  if (!!document.getElementById(popoverId)) {
-    showPopover(prevPopoverElement as HTMLElement)
+  if (prevPopoverElement) {
+    showPopover(prevPopoverElement)
     return
   }
 
@@ -102,12 +102,12 @@ async function mouseEnterHandler(
       elts.forEach((elt) => popoverInner.appendChild(elt))
   }
 
-  if (!!document.getElementById(popoverId)) {
+  if (document.getElementById(popoverId)) {
     return
   }
 
   document.body.appendChild(popoverElement)
-  if (activeAnchor !== this) {
+  if (activeAnchor !== link) {
     return
   }
 

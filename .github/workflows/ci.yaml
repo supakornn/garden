@@ -28,17 +28,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Cache dependencies
-        uses: actions/cache@v6
+      - uses: oven-sh/setup-bun@v2
         with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
+          bun-version: 1.4.5
 
-      - run: npm ci
+      - run: bun install --frozen-lockfile
 
-      - name: Check types and style
+      - name: Check types, lint, and formatting
         run: npm run check
 
       - name: Test

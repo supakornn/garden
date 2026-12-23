@@ -51,7 +51,7 @@ export const CreatedModifiedDate: QuartzTransformerPlugin<Partial<Options>> = (u
             try {
               repo = Repository.discover(ctx.argv.directory)
               repositoryWorkdir = repo.workdir() ?? ctx.argv.directory
-            } catch (e) {
+            } catch {
               console.log(
                 styleText(
                   "yellow",
