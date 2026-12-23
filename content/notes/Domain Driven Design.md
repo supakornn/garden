@@ -5,7 +5,6 @@ tags:
 title: Domain Driven Design
 ---
 Book by **Eric Evans**
-
 ### Chapter 1 Crunching Knowledge
 
 - The hard part is figuring out how the business really works.
