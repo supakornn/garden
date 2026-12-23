@@ -377,13 +377,9 @@ body[data-slug="index"] .center > article {
   }
 }
 
-.home-wave-pause {
-  position: absolute;
-  clip-path: inset(100%);
-}
-
 .home-wave {
   position: absolute;
+  pointer-events: none;
   inset: 100% 0 auto;
   height: 1.5rem;
   display: grid;
@@ -396,11 +392,6 @@ body[data-slug="index"] .center > article {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='8'%3E%3Cpath d='M0 4 C4 4 4 1 8 1 S12 4 16 4 S20 7 24 7 S28 4 32 4' fill='none' stroke='black'/%3E%3C/svg%3E")
       repeat-x left center;
   }
-}
-
-.home-wave-pause:focus-visible + h1 .home-wave {
-  outline: 2px solid var(--link-active);
-  outline-offset: 2px;
 }
 
 .home-section-header {
@@ -594,16 +585,8 @@ body[data-slug="index"] .center > article {
     animation-delay: 75ms;
   }
 
-  .home-wave {
-    cursor: pointer;
-
-    &::before {
-      animation: home-wave 1.8s linear infinite;
-    }
-  }
-
-  .home-wave-pause:checked + h1 .home-wave::before {
-    animation-play-state: paused;
+  .home-wave::before {
+    animation: home-wave 1.8s linear infinite;
   }
 
   .notebook-arrow {
@@ -632,10 +615,6 @@ body[data-slug="index"] .center > article {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .home-wave-pause {
-    display: none;
   }
 }
 

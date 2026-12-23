@@ -11,17 +11,11 @@ const Content: QuartzComponent = ({ fileData, tree }: QuartzComponentProps) => {
       {fileData.slug === "index" && (
         <div class="notebook-intro">
           <p>A notebook in public</p>
-          <input
-            type="checkbox"
-            id="pause-home-wave"
-            class="home-wave-pause"
-            aria-label="Pause wave animation"
-          />
           <h1>
             Hi, I’m{" "}
             <span class="notebook-name">
               Supakorn
-              <label class="home-wave" htmlFor="pause-home-wave" />
+              <span class="home-wave" aria-hidden="true" />
             </span>
             <span class="notebook-period">.</span>
           </h1>
