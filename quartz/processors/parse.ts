@@ -68,11 +68,11 @@ async function transpileWorkerScript() {
       {
         name: "css-and-scripts-as-text",
         setup(build) {
-          build.onLoad({ filter: /\.scss$/ }, (_) => ({
+          build.onLoad({ filter: /\.scss$/ }, () => ({
             contents: "",
             loader: "text",
           }))
-          build.onLoad({ filter: /\.inline\.(ts|js)$/ }, (_) => ({
+          build.onLoad({ filter: /\.inline\.(ts|js)$/ }, () => ({
             contents: "",
             loader: "text",
           }))

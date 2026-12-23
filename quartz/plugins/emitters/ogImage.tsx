@@ -36,7 +36,7 @@ async function generateSocialImage(
   try {
     const iconData = await fs.readFile(iconPath)
     iconBase64 = `data:image/png;base64,${iconData.toString("base64")}`
-  } catch (err) {
+  } catch {
     console.warn(styleText("yellow", `Warning: Could not find icon at ${iconPath}`))
   }
 

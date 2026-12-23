@@ -75,7 +75,7 @@ function transformSpecialEmbed(node: Paragraph, opts: Options): Html | null {
       )
       if (youtubeMatch) {
         const videoId = youtubeMatch[1].split("&")[0] // Remove additional parameters
-        const playlistMatch = url.match(/[?&]list=([^#\&\?]*)/)
+        const playlistMatch = url.match(/[?&]list=([^#&?]*)/)
         const playlistId = playlistMatch ? playlistMatch[1] : null
 
         return {
