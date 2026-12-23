@@ -111,7 +111,12 @@ body[data-slug="index"] .page > #quartz-body {
   min-height: 0;
 }
 
-body:is([data-slug="index"], [data-slug="posts/index"], [data-slug="notes/index"])
+body:is(
+    [data-slug="index"],
+    [data-slug="posts/index"],
+    [data-slug="notes/index"],
+    [data-slug="books/index"]
+  )
   .page
   > #quartz-body
   .center {
