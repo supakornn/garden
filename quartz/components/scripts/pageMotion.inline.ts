@@ -3,7 +3,11 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 document.addEventListener("nav", () => {
   if (reducedMotion.matches || !window.IntersectionObserver) return
 
-  const rows = document.querySelectorAll(".notebook-list li")
+  const slug = document.body.dataset.slug
+  const isArchive = slug === "posts/index" || slug === "notes/index"
+  const rows = document.querySelectorAll(
+    isArchive ? ".page-listing .section-li" : ".notebook-list li",
+  )
   if (!rows.length) return
 
   const observer = new IntersectionObserver(
@@ -14,7 +18,9 @@ document.addEventListener("nav", () => {
           observer.unobserve(target)
           if (reducedMotion.matches || target.contains(document.activeElement)) return
 
-          target.firstElementChild?.animate(
+          // Keep the archive row’s stretched link anchored to the whole row.
+          const animatedElement = isArchive ? target : target.firstElementChild
+          animatedElement?.animate(
             [
               { opacity: 0.8, translate: "0 6px" },
               { opacity: 1, translate: "0 0" },

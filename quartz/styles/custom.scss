@@ -109,10 +109,13 @@ body:is([data-slug="index"], [data-slug$="/index"], [data-slug^="notes/"], [data
 
 body[data-slug="index"] .page > #quartz-body {
   min-height: 0;
+}
 
+body:is([data-slug="index"], [data-slug="posts/index"], [data-slug="notes/index"])
+  .page
+  > #quartz-body
   .center {
-    padding-top: clamp(1.75rem, 4vw, 3rem);
-  }
+  padding-block-start: clamp(1.75rem, 4vw, 3rem);
 }
 
 body:is([data-slug^="notes/"], [data-slug^="posts/"]):not([data-slug$="/index"]) .center > article {
@@ -369,6 +372,7 @@ body:is([data-slug="posts/index"], [data-slug="notes/index"]) {
 
     .archive-arrow {
       justify-self: end;
+      pointer-events: none;
     }
 
     &:has(:focus-visible) {
@@ -688,16 +692,19 @@ body:is([data-slug="posts/index"], [data-slug="notes/index"]) .section-li .desc 
     animation: home-wave 1.8s linear infinite;
   }
 
-  .notebook-arrow {
+  .notebook-arrow,
+  .archive-arrow {
     transition: transform 180ms ease-out;
   }
 
-  .notebook-list a:focus-visible .notebook-arrow {
+  .notebook-list a:focus-visible .notebook-arrow,
+  .section-li:has(.desc a:focus-visible) .archive-arrow {
     transform: translateX(3px);
   }
 
   @media (hover: hover) {
-    .notebook-list a:hover .notebook-arrow {
+    .notebook-list a:hover .notebook-arrow,
+    .section-li:has(.desc a:hover) .archive-arrow {
       transform: translateX(3px);
     }
   }
