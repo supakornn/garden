@@ -1,5 +1,5 @@
 ---
-created: 06/10/2026
+created: 2026-06-10
 title: Eat That Frog!
 tags:
   - seed

@@ -58,6 +58,7 @@ type Props = {
 } & QuartzComponentProps
 
 export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort }: Props) => {
+  const isNotebookArchive = fileData.slug === "notes/index" || fileData.slug === "posts/index"
   const sorter = sort ?? byDateAndAlphabeticalFolderFirst(cfg)
   let list = allFiles.sort(sorter)
   if (limit) {
@@ -83,6 +84,11 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
                   </a>
                 </h3>
               </div>
+              {isNotebookArchive && (
+                <span class="archive-arrow" aria-hidden="true">
+                  →
+                </span>
+              )}
               <ul class="tags">
                 {tags.map((tag) => (
                   <li>
