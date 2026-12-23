@@ -1,80 +1,52 @@
-import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { QuartzPluginData } from "../plugins/vfile"
+import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { SimpleSlug, resolveRelative } from "../util/path"
 import { byDateAndAlphabetical } from "./PageList"
 import { Date, getDate } from "./Date"
 
-type Section = {
-  title: string
-  path: string
-  link: SimpleSlug
-  limit: number
-  matches: (file: QuartzPluginData) => boolean
-}
+const previewLimit = 5
+const sections = [
+  { folder: "notes", title: "Notes", linkLabel: "All notes" },
+  { folder: "posts", title: "Posts", linkLabel: "All posts" },
+] as const
 
-const sections: Section[] = [
-  {
-    title: "notes",
-    path: "~/notes",
-    link: "notes/" as SimpleSlug,
-    limit: 5,
-    matches: (file) => !!file.slug?.startsWith("notes/") && file.frontmatter?.title !== "Bookshelf",
-  },
-  {
-    title: "posts",
-    path: "~/posts",
-    link: "posts/" as SimpleSlug,
-    limit: 5,
-    matches: (file) => !!file.slug?.startsWith("posts/") && file.slug !== "posts/index",
-  },
-]
-
-const HomeSections: QuartzComponent = ({ allFiles, cfg, fileData }: QuartzComponentProps) => {
-  if (fileData.slug !== "index") return null
+const HomeSections: QuartzComponent = ({ allFiles, cfg, fileData }) => {
+  const slug = fileData.slug
+  if (slug !== "index") return null
 
   const sort = byDateAndAlphabetical(cfg)
+
   return (
     <div class="home-sections">
-      <section class="home-section now-section">
-        <div class="home-section-header">
-          <h2># now</h2>
-          <span>~/now</span>
-        </div>
-        <ul class="home-list">
-          <li>
-            studying → <a href="https://sit.kmutt.ac.th/">SIT, KMUTT</a>
-          </li>
-          <li>
-            working → <a href="https://www.agoda.com/">Agoda</a>
-          </li>
-        </ul>
-      </section>
-      {sections.map((section) => {
-        const pages = allFiles.filter(section.matches).sort(sort)
+      {sections.map(({ folder, title, linkLabel }) => {
+        const entries = allFiles
+          .filter((file) => file.slug?.startsWith(`${folder}/`) && !file.slug.endsWith("/index"))
+          .filter((file) => folder !== "notes" || file.frontmatter?.title !== "Bookshelf")
+          .sort(sort)
+          .slice(0, previewLimit)
+        const headingId = `home-${folder}`
+
         return (
-          <section class="home-section">
+          <section key={folder} aria-labelledby={headingId}>
             <div class="home-section-header">
-              <h2># {section.title}</h2>
-              <span>{section.path}</span>
+              <h2 id={headingId}>{title}</h2>
+              <a href={resolveRelative(slug, `${folder}/` as SimpleSlug)}>{linkLabel}</a>
             </div>
-            {pages.length ? (
-              <ul class="home-list">
-                {pages.slice(0, section.limit).map((page) => (
-                  <li>
-                    <a href={resolveRelative(fileData.slug!, page.slug!)}>
-                      {page.frontmatter?.title}
+            {entries.length ? (
+              <ul class="notebook-list" role="list">
+                {entries.map((file) => (
+                  <li key={file.slug}>
+                    <a href={resolveRelative(slug, file.slug!)}>
+                      <span class="notebook-title">{file.frontmatter?.title}</span>
+                      {file.dates && <Date date={getDate(cfg, file)!} locale={cfg.locale} />}
+                      <span class="notebook-arrow" aria-hidden="true">
+                        →
+                      </span>
                     </a>
-                    {page.dates && <Date date={getDate(cfg, page)!} locale={cfg.locale} />}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p class="empty-section">Nothing here yet.</p>
-            )}
-            {pages.length > section.limit && (
-              <a class="see-all" href={resolveRelative(fileData.slug!, section.link)}>
-                all {section.title} →
-              </a>
+              <p>Nothing here yet.</p>
             )}
           </section>
         )

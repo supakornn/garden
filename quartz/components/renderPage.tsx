@@ -240,18 +240,24 @@ export function renderPage(
         <div id="quartz-root" class="page">
           <Body {...componentData}>
             {LeftComponent}
-            <div class="center">
-              <div class="page-header">
-                <Header {...componentData}>
-                  {header.map((HeaderComponent) => (
-                    <HeaderComponent {...componentData} />
+            <a class="skip-link" href="#main-content" data-router-ignore>
+              Skip to content
+            </a>
+            <div class="page-header">
+              <Header {...componentData}>
+                {header.map((HeaderComponent) => (
+                  <HeaderComponent {...componentData} />
+                ))}
+              </Header>
+            </div>
+            <main class="center" id="main-content" tabIndex={-1}>
+              {slug !== "index" && beforeBody.length > 0 && (
+                <div class="entry-heading popover-hint">
+                  {beforeBody.map((BodyComponent) => (
+                    <BodyComponent {...componentData} />
                   ))}
-                </Header>
-                <div class="popover-hint">
-                  {slug !== "index" &&
-                    beforeBody.map((BodyComponent) => <BodyComponent {...componentData} />)}
                 </div>
-              </div>
+              )}
               <Content {...componentData} />
               <hr />
               <div class="page-footer">
@@ -259,7 +265,7 @@ export function renderPage(
                   <BodyComponent {...componentData} />
                 ))}
               </div>
-            </div>
+            </main>
             {RightComponent}
             <Footer {...componentData} />
           </Body>
