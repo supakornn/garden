@@ -9,6 +9,10 @@ Quartz v4 features a from-the-ground rewrite focusing on end-user extensibility 
 
 [Join the Discord Community](https://discord.gg/cRFFHYye7t)
 
+## Local development
+
+Install dependencies with `bun install --frozen-lockfile`. Run `npm run check` for TypeScript, Oxlint, and Oxfmt checks, or `npm run format` to apply formatting. The formatter doesn't rewrite the published Markdown in `content/` or generated site files.
+
 ## Sponsors
 
 <p align="center">
