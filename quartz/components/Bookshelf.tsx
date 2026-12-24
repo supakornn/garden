@@ -44,14 +44,11 @@ export default function Bookshelf({
                 </div>
                 <h3>{book.title}</h3>
                 {book.author && <p class="book-author">{book.author}</p>}
-                {book.status === "read" &&
-                  (book.finished ? (
-                    <p class="book-finished">
-                      Finished <time dateTime={book.finished}>{book.finished}</time>
-                    </p>
-                  ) : book.year ? (
-                    <p class="book-finished">Read in {book.year}</p>
-                  ) : null)}
+                {book.status === "read" && book.year && (
+                  <p class="book-finished">
+                    <time dateTime={book.year}>{book.year}</time>
+                  </p>
+                )}
                 {book.takeaway && <p class="book-takeaway">{book.takeaway}</p>}
                 {book.notes && (
                   <a

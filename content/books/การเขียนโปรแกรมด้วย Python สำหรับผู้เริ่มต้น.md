@@ -4,4 +4,4 @@ author: Banchar Paseelatesang
 year: "2021"
 notes:
 ---
-![[Pasted image 20261018231820.png]]
+![[Pasted image 20261224215404.png]]

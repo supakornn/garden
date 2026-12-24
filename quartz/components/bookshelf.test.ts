@@ -64,7 +64,7 @@ test("defaults to reading without inventing a completion date or notes", () => {
   assert.equal(book.cover, undefined)
 })
 
-test("groups finished books by year, newest first, with undated books last", () => {
+test("groups finished books in one Read section, newest first, with undated books last", () => {
   const books = collectBooks(
     [
       file("books/Old", { status: "read", finished: "2024-03-01" }),
@@ -79,11 +79,11 @@ test("groups finished books by year, newest first, with undated books last", () 
   const groups = groupBooks(books)
   assert.deepEqual(
     groups.map((group) => group.title),
-    ["Currently reading", "Read · 2026", "Read · 2024", "Read · Date not recorded"],
+    ["Currently reading", "Read"],
   )
   assert.deepEqual(
     groups[1].books.map((book) => book.slug),
-    ["books/Newer", "books/New"],
+    ["books/Newer", "books/New", "books/Old", "books/Undated"],
   )
 })
 
@@ -125,7 +125,7 @@ test("infers read from a year or finished date and reading when no year is given
   )
   assert.deepEqual(
     groupBooks(books).map((group) => group.title),
-    ["Currently reading", "Read · 2026", "Read · 2025", "Read · 2024"],
+    ["Currently reading", "Read"],
   )
 })
 
@@ -143,13 +143,16 @@ test("accepts a reading year without requiring an exact completion date", () => 
     ["2026", "2025", "2024"],
   )
   assert.equal(books[0].finished, undefined)
-  assert.deepEqual(
-    groupBooks(books).map((group) => group.title),
-    ["Read · 2026", "Read · 2025", "Read · 2024"],
-  )
   const html = renderToString(h(Bookshelf, { books, currentSlug: "books/index" as FullSlug }))
-  assert.match(html, /Read in 2026/)
-  assert.match(html, /datetime="2024-03-01"/)
+  assert.match(html, /<h2[^>]*>Read<\/h2>/)
+  assert.equal((html.match(/<h2\b/g) ?? []).length, 1)
+  for (const year of ["2026", "2025", "2024"]) {
+    assert.match(
+      html,
+      new RegExp(`<p class="book-finished"><time datetime="${year}">${year}</time></p>`),
+    )
+  }
+  assert.doesNotMatch(html, /2024-03-01/)
 })
 
 test("rejects invalid reading years without guessing a date", () => {
@@ -162,7 +165,7 @@ test("rejects invalid reading years without guessing a date", () => {
   const books = collectBooks([file("books/Reading", { status: "reading", year: 2026 })], [])
   assert.equal(groupBooks(books)[0].title, "Currently reading")
   const html = renderToString(h(Bookshelf, { books, currentSlug: "books/index" as FullSlug }))
-  assert.doesNotMatch(html, /Read in 2026/)
+  assert.doesNotMatch(html, /class="book-finished"/)
 })
 
 test("uses the first pasted local image when the cover property is empty or absent", () => {
