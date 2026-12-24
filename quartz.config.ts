@@ -60,7 +60,9 @@ const config: QuartzConfig = {
       }),
       Plugin.Poetry(),
       Plugin.Latex({ renderEngine: "katex" }),
-      Plugin.SyntaxHighlighting(),
+      Plugin.SyntaxHighlighting({
+        theme: { light: "catppuccin-latte", dark: "catppuccin-macchiato" },
+      }),
       Plugin.ObsidianFlavoredMarkdown({
         enableInHtmlEmbed: false,
         parseTags: false,
