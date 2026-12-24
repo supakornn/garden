@@ -20,3 +20,5 @@ Book by **Eric Evans**
 - Talk through real examples when a word or rule is unclear.
 - Update the model and code when the team finds a better term or understanding.
 - The software should use the same language as the business.
+
+### 
