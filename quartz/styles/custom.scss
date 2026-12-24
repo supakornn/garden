@@ -635,6 +635,7 @@ body:is([data-slug="posts/index"], [data-slug="notes/index"]) .section-li .desc 
   }
 
   .book-notes {
+    color: var(--link-active);
     background: none;
     padding: 0;
     display: inline-flex;
@@ -710,18 +711,21 @@ body:is([data-slug="posts/index"], [data-slug="notes/index"]) .section-li .desc 
   }
 
   .notebook-arrow,
-  .archive-arrow {
+  .archive-arrow,
+  .book-notes > span {
     transition: transform 180ms ease-out;
   }
 
   .notebook-list a:focus-visible .notebook-arrow,
-  .section-li:has(.desc a:focus-visible) .archive-arrow {
+  .section-li:has(.desc a:focus-visible) .archive-arrow,
+  .book-notes:focus-visible > span {
     transform: translateX(3px);
   }
 
   @media (hover: hover) {
     .notebook-list a:hover .notebook-arrow,
-    .section-li:has(.desc a:hover) .archive-arrow {
+    .section-li:has(.desc a:hover) .archive-arrow,
+    .book-notes:hover > span {
       transform: translateX(3px);
     }
   }
