@@ -111,12 +111,8 @@ export function groupBooks(books: Book[]): { title: string; books: Book[] }[] {
         (b.finished ?? "").localeCompare(a.finished ?? "") ||
         alphabetical(a, b),
     )
-  const years = [...new Set(read.map((book) => book.year ?? "Date not recorded"))]
   return [
     { title: "Currently reading", books: reading },
-    ...years.map((year) => ({
-      title: `Read · ${year}`,
-      books: read.filter((book) => (book.year ?? "Date not recorded") === year),
-    })),
+    { title: "Read", books: read },
   ].filter((group) => group.books.length > 0)
 }

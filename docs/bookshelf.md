@@ -20,14 +20,14 @@ year: 2026
 
 - **title:** the book title. Kept in the template; if blank, the filename is used.
 - **author:** the author's name.
-- **year:** the four-digit year you read the book, for example `2026`. Numbers and quoted strings both work. When status is omitted, a valid year puts the book under **Read · 2026** and shows **Read in 2026** on its card. Blank or invalid year means **Currently reading**. No exact completion date is required.
+- **year:** the four-digit year you read the book, for example `2026`. Numbers and quoted strings both work. When status is omitted, a valid year puts the book in **Read** and shows **2026** on its card. Blank or invalid year means **Currently reading**. No exact completion date is required.
 
 ## Optional properties
 
 Add these only when useful. Paths are relative to the published vault root (`content/`), not the book record. Quote Obsidian links in YAML. Links with a `content/` prefix also work when the repository itself is your Obsidian vault.
 
-- **status:** optional compatibility override: `reading` or `read`. Existing explicit values take priority over automatic inference. Use `read` without a year only if you finished a book but do not remember when; it appears under **Date not recorded**. The template no longer includes status.
-- **finished:** a full `YYYY-MM-DD` completion date, for example `"2026-04-07"`, if you prefer recording the exact day. Existing dates still work. A valid `finished` date takes precedence over `year` to avoid displaying conflicting years. Read books without either a valid date or year appear under **Date not recorded**.
+- **status:** optional compatibility override: `reading` or `read`. Existing explicit values take priority over automatic inference. Use `read` without a year only if you finished a book but do not remember when; it appears at the end of **Read** with no year on its card. The template no longer includes status.
+- **finished:** a full `YYYY-MM-DD` completion date, for example `"2026-04-07"`, if you prefer recording the exact day. Existing dates still work. A valid `finished` date takes precedence over `year` to avoid displaying conflicting years. Only the year is shown on the card.
 - **cover:** optional override for the automatically detected image. A valid local path or quoted Obsidian link takes precedence, for example `cover: "[[attachments/My cover.png]]"`. Leave it blank or omit it to use the first existing local image in the body. An invalid override falls back to the body image. Images can live anywhere in published content; no special cover folder is required. Missing, remote, and malformed images are skipped. If no usable image exists, the card shows a text fallback.
 - **notes:** an Obsidian link to an existing published note. Add this property only for books with notes; type `[[` in Obsidian and choose the note, for example `notes: "[[notes/Clean Architecture]]"`. Missing, ambiguous, and unpublished targets do not create a link. Links to headings are not supported in this field.
 - **takeaway:** optional one-sentence thought shown below the author.
@@ -43,9 +43,9 @@ All properties are optional; Quartz uses the filename when `title` is omitted. A
 ## Design and scope
 
 - Existing garden fonts and light/dark colour tokens; no new dependencies or client-side scripts.
-- Cover-first grid, currently reading first, then read books by year.
+- Cover-first grids: **Currently reading** first, then one **Read** grid sorted newest first, with the year on each dated book card.
 - Four columns on desktop, three on smaller screens, two on mobile, one on very narrow screens.
-- Uniform 2:3 cover frames with `object-fit: cover`, reserved image space, lazy loading, visible titles/authors and keyboard-accessible notes links. Images fill the frame without stretching; differing proportions may crop the edges slightly. Covers gently zoom on hover without shifting the layout; the animation is disabled for touch-only devices and reduced-motion preferences.
+- Uniform 3:4 cover frames with `object-fit: fill`, reserved image space, lazy loading, visible titles/authors and keyboard-accessible notes links. All covers fill the same width and height without cropping. Images whose proportions differ from the frame are stretched to fit.
 - No ratings, filters, goals, external book services, or homepage preview in this version.
 
 ## Implementation and verification
