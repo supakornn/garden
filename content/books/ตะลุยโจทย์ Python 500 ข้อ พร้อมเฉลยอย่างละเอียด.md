@@ -1,6 +1,6 @@
 ---
 title: ตะลุยโจทย์ Python 500 ข้อ พร้อมเฉลยอย่างละเอียด
-author: ฆฤณ ชินประสาทศักดิ์, นันทนัช ฟูสามป๊อก, พนมวัฒน์ วรัทเศรษฐ์
+author: Krin Chinprasatsak, Nuntanut Foosarmpok, Panomwat Warattaseth
 year: "2021"
 notes:
 ---

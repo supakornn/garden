@@ -1,6 +1,6 @@
 ---
 title: พัฒนา Web Application ด้วย JavaScript และ Node.js
-author: บัญชา ปะสีละเตสัง
+author: Banchar Paseelatesang
 year: "2022"
 notes:
 ---

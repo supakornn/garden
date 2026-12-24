@@ -1,6 +1,6 @@
 ---
 title: การเขียนโปรแกรมด้วย Python สำหรับผู้เริ่มต้น
-author: บัญชา ปะสีละเตสัง
+author: Banchar Paseelatesang
 year: "2021"
 notes:
 ---
