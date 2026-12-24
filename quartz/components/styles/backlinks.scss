@@ -17,7 +17,12 @@
 
     & > li {
       & > a {
+        color: var(--link-active);
         background-color: transparent;
+
+        &:hover {
+          text-decoration: underline;
+        }
       }
     }
   }
