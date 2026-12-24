@@ -11,7 +11,7 @@ An integral measures **accumulation**. If a [[Derivative|derivative]] tells us h
 A definite integral is often visualized as the signed area between a graph and the x-axis. It adds up infinitely many thin pieces under the curve.
 
 
-### The Definite Integral
+## The Definite Integral
 This calculates a **specific number** (the area between two points).
 
 $$
@@ -23,7 +23,7 @@ $$
 - **$dx$:** The variable of integration.
 
 
-#### The Antiderivative
+## The Antiderivative
 This produces a **new function**, rather than a number.
 
 $$

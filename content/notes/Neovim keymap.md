@@ -8,7 +8,7 @@ My neovim config: https://github.com/supakornn/dotfiles
 
 Leader is **Space**. Press Space and pause to discover shortcuts.
 Most shortcuts below are used in **Normal mode**. Plugin shortcuts follow LazyVim defaults and may vary with locally installed versions; use the in-editor help to confirm.
-### Essentials
+## Essentials
 
 - `Esc` or `jk` — exit Insert mode (this config uses `jk`, not `jj`).
 - `i` / `a` — insert before / after the cursor.
@@ -17,7 +17,7 @@ Most shortcuts below are used in **Normal mode**. Plugin shortcuts follow LazyVi
 - `u` / `Ctrl-r` — undo / redo.
 - `Space qq` — quit all windows; unsaved changes may require saving first.
 
-### Find and open
+## Find and open
 
 - `Space Space` or `Space sf` — find files.
 - `Space sg` — search text across the project.
@@ -25,7 +25,7 @@ Most shortcuts below are used in **Normal mode**. Plugin shortcuts follow LazyVi
 - `Space e` — open the file explorer.
 - `Space so` or `Space ss` — find symbols in the current file.
 
-### File explorer
+## File explorer
 
 These keys apply while focused in the explorer.
 
@@ -45,7 +45,7 @@ These keys apply while focused in the explorer.
 - Multiple files: select them with Tab, press `x`, navigate to the destination directory, and press `p`.
 - Create a directory first if needed: press `a` and enter a name ending in `/`.
 
-### Move around
+## Move around
 
 - `h` / `j` / `k` / `l` — left / down / up / right.
 - `w` / `b` — next / previous word.
@@ -55,7 +55,7 @@ These keys apply while focused in the explorer.
 - `%` — jump to the matching bracket.
 - `Ctrl-o` / `Ctrl-i` — jump backward / forward through jump history.
 
-### Edit and select
+## Edit and select
 
 - `v` / `V` / `Ctrl-v` — character / line / block selection.
 - `yy` / `dd` — copy / delete a line.
@@ -67,14 +67,14 @@ These keys apply while focused in the explorer.
 - `gcc` — toggle a line comment.
 - `gc` in Visual mode — toggle comments on the selection.
 
-### Search
+## Search
 
 - `/text` then Enter — search in the file.
 - `n` / `N` — next / previous match.
 - `*` — search for the word under the cursor.
 - `Esc` in Normal mode — clear search highlighting.
 
-### Code navigation
+## Code navigation
 
 Language-server features require a working server for the current file.
 
@@ -87,7 +87,7 @@ Language-server features require a working server for the current file.
 - `[d` / `]d` — previous / next diagnostic.
 - `Space ud` — toggle diagnostics.
 
-### Buffers and splits
+## Buffers and splits
 
 - `Shift-h` / `Shift-l` — previous / next buffer.
 - `Space '` — return to the previous buffer.
@@ -96,7 +96,7 @@ Language-server features require a working server for the current file.
 - `Space -` — horizontal split.
 - `Ctrl-h/j/k/l` — navigate splits and Herdr panes.
 
-### Gits
+## Gits
 
 - `Space gg` — open LazyGit.
 - `Space gd` — Git diff picker.

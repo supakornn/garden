@@ -145,7 +145,7 @@ User marco may run the following commands on codeparttwo:
 
 ---
 
-### What is the full backup path defined in the npbackup configuration file found in marco’s home directory?
+## What is the full backup path defined in the npbackup configuration file found in marco’s home directory?
 
 Examine the contents of the `npbackup.conf` file to understand the backup routine:
 
