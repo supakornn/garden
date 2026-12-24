@@ -556,6 +556,11 @@ body:is([data-slug="posts/index"], [data-slug="notes/index"]) .section-li .desc 
   }
 }
 
+.notebook-arrow,
+.archive-arrow {
+  margin-inline-end: 0.25rem;
+}
+
 .notebook-arrow {
   grid-column: 3;
   grid-row: 1;
