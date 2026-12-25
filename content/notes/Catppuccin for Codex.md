@@ -5,6 +5,9 @@ tags:
   - seed
 ---
 Four Codex desktop themes using the [official Catppuccin palette](https://catppuccin.com/palette/). Each uses its flavor’s Base background, Text foreground, Mauve accent, and Green and Red diff colors.
+
+![[Pasted image 20261225144159.png]]
+
 ## Import a theme
 
 1. In Codex, open **Settings → Appearance**.
